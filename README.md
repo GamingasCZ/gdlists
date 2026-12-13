@@ -25,6 +25,9 @@ Rewritten with Vue, Typescipt and tailwind, the site should be less buggy and mo
 * Importing levels CSV files
 * Improved background images, support for videos
 * List tags
+* Translation tools
+* Collections
+* Homepage rework
 
 # Screenshots
 ## Homepage
