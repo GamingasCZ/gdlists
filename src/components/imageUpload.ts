@@ -74,7 +74,7 @@ const compressImage: (file: File) => Promise<File> = async (file: File) =>
         image.onerror = rej
     })
 
-var maxSize = 99999
+var maxSize = -1
 export const setMaxSize = (to: number) => maxSize = to
 export const uploadImages = async (e: FileList | string, singleFile: boolean, folder = -1) => {
     if (typeof e == 'string') return e // Youtube link
@@ -82,6 +82,13 @@ export const uploadImages = async (e: FileList | string, singleFile: boolean, fo
     let imageData = new FormData()
     if (e.length == 0) return
     if (e.length > 10) return notifyError(ImgFail.TOO_MANY_IMG)
+
+    if (maxSize == -1) {
+        let storage = await axios.get(import.meta.env.VITE_API+"/images.php?storage")
+        if (!storage.data?.maxUploadSize)
+            return notifyError(ImgFail.LOAD_FAILED)
+        setMaxSize(storage.data.maxUploadSize)
+    }
 
     if (singleFile) {
         if (!e?.item(0)?.type.match(/image\/(?!svg\+xml)/)) return notifyError(ImgFail.BAD_FORMAT)
