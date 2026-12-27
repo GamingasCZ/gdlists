@@ -35,9 +35,22 @@ function createNotification($mysqli, $from, $to, $type, $postType, $objectID, $o
 
 // please use this only for user groups!!
 function deleteNotification($mysqli, $userFrom, $postType, $objectID) {
+    // FIXME: someone may abuse this and spam make duplicate notifs
+    
+    // cannot delete notifs that were already read
+    $readable = doRequest($mysqli,
+    "SELECT `id` FROM `notifications`
+     LEFT JOIN `read_notifications` ON `notifications`.`id`=`read_notifications`.`notif_id`
+     WHERE `notif_id` IS NULL AND `from_user`=? AND `type`=? AND `objectID`=?",
+    [$userFrom, $postType, $objectID], "sii", true);
+
+    if (!$readable) return;
+
+    $idsToDelete = array_column($readable, "id");
+    $range = makeIN($idsToDelete);
     $res = doRequest($mysqli,
-              "DELETE FROM `notifications` WHERE `from_user`=? AND `type`=? AND `objectID`=?",
-              [$userFrom, $postType, $objectID], "sii");
+              "DELETE FROM `notifications` WHERE `id` IN $range[0]",
+              $idsToDelete, $range[1]);
 }
 
 function getUnread($mysqli, $user) {
