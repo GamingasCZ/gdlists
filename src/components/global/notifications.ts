@@ -14,7 +14,8 @@ export enum NotifState {
     Error,
     MoreAvailable,
     AtEnd,
-    Nothing
+    Nothing,
+    NewCame
 }
 
 export async function fetchNotifications(force = false, sorting = 0, type = -1, isPing = false, page=0) {
@@ -38,8 +39,12 @@ export async function fetchNotifications(force = false, sorting = 0, type = -1, 
 
     // No new notifications
     if (isPing) {
-        if (!isNaN(parseInt(res.data)))
+        if (!isNaN(parseInt(res.data))) {
+            let cur = currentUnread.value
             currentUnread.value = res.data
+            if (res.data > cur)
+                return NotifState.NewCame
+        }
         return NotifState.Nothing
     }
     if (res.data == "1") return NotifState.MoreAvailable // why i add this?
@@ -91,7 +96,7 @@ export function listenForNotifications() {
 
         let newNotifsArrived = await fetchNotifications(true, 0, -1, true)
 
-        if (!newNotifsArrived)
+        if (newNotifsArrived == NotifState.Nothing)
             offset = Math.min(offset + Math.ceil(HALF_MINUTE / 2), 5*MINUTE)
         else
             offset = 0
