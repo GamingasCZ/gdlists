@@ -55,11 +55,11 @@ const extDisabled = inject("containerHelpDisabled", false)
         <button
             v-else
             @mousedown.prevent=""
-            class="relative p-1 disabled:opacity-40"
+            class="relative p-1 w-full disabled:opacity-40"
             @click="emit('clicked', getAction($event.shiftKey))"
             :disabled="disabled || extDisabled"
         >
-            <img :src="iconPath(button.icon)" class="w-6 pointer-events-none min-w-6">
+            <img :src="iconPath(button.icon)" class="mx-auto w-6 pointer-events-none min-w-6">
         </button>
         <div v-if="!isFirefox && comboHeld == button?.shortcut?.[0]" class="absolute -bottom-4 left-1/2 z-10 px-2 py-1 text-sm rounded-sm -translate-x-1/2 bg-lof-100">{{ doOverride(button.shortcut[1]) }}</div>
         <button

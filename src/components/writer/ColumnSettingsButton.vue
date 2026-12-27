@@ -62,13 +62,13 @@ defineExpose({
 
     <button
         @mousedown.prevent=""
-        class="p-1 disabled:opacity-40"
+        class="p-1 w-full disabled:opacity-40"
         id="columnCreatorButton"
         @click="clickAction"
         ref="columnButton"
         :disabled="disabled"
     >
-        <img v-if="selectedNest[0] != -1" src="@/images/gear.svg" class="w-6 pointer-events-none min-w-6">
-        <img v-else src="@/images/twoColumns.svg" class="w-6 pointer-events-none min-w-6">
+        <img v-if="selectedNest[0] != -1" src="@/images/gear.svg" class="mx-auto w-6 pointer-events-none min-w-6">
+        <img v-else src="@/images/twoColumns.svg" class="mx-auto w-6 pointer-events-none min-w-6">
     </button>
 </template>
