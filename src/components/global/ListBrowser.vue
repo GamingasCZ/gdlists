@@ -157,6 +157,9 @@ function refreshBrowser() {
     if (props.commentID.isHidden != "0")
       fetchQuery.isHidden = 1
 
+    if (fetchQuery?.isHidden)
+      fetchQuery.postID = props.commentID.isHidden
+
     if (props.highlight) fetchQuery.highlight = props.highlight
   }
 
