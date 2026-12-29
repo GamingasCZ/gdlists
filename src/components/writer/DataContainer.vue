@@ -94,6 +94,10 @@ const makeNextParagraph = (e: KeyboardEvent) => {
 		e.preventDefault()
 		emit('addParagraph', false)
 	}
+	if (props.type == 'default' && e.ctrlKey) {
+		e.preventDefault()
+		emit('addParagraph', false)
+	}
 }
 
 const doFocusText = (setFocus = true) => {
