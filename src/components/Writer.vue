@@ -1316,6 +1316,8 @@ const previewPallete = () => {
 }
 provide("previewPallete", previewPallete)
 
+const taglineInput = ref<HTMLInputElement>()
+
 </script>
 
 <template>
@@ -1434,14 +1436,14 @@ provide("previewPallete", previewPallete)
                 <input v-model="POST_DATA.reviewName" @input="modifyPostName" type="text" :maxlength="40" :disabled="editing || disableEdits"
                     :placeholder="WRITER.general.titlePlaceholder"
                     class="text-6xl max-sm:text-5xl text-center disabled:opacity-70 disabled:cursor-not-allowed max-w-[85vw] font-black text-white bg-transparent border-b-2 border-b-transparent focus-within:border-b-lof-400 outline-none">
-                <button v-if="!(POST_DATA?.tagline ?? '').length && !tagline" :disabled="disableEdits" @click="tagline = true"
+                <button v-if="!(POST_DATA?.tagline ?? '').length && !tagline" :disabled="disableEdits" @click="tagline = true; $nextTick(() =>taglineInput?.focus())"
                     class="flex gap-2 justify-center items-center mt-3 font-bold text-white">
                     <img src="@/images/plus.svg" class="w-6" alt="">
                     <span>{{ $t('reviews.addTagline') }}</span>
                 </button>
                 <div v-else class="flex gap-2 items-center w-2/5 text-white group">
-                    <input type="text" v-once :maxlength="60" v-model="POST_DATA.tagline" autofocus :disabled="disableEdits"
-                        class="text-lg italic text-center bg-transparent border-b-2 outline-none grow border-b-transparent focus-within:border-lof-400"
+                    <input type="text" ref="taglineInput" v-once :maxlength="60" v-model="POST_DATA.tagline" :disabled="disableEdits"
+                        class="mt-2 text-lg italic text-center bg-transparent border-b-2 outline-none grow border-b-transparent focus-within:border-lof-400"
                         :placeholder="WRITER.general.placeholderTaglines[Math.floor(Math.random() * WRITER.general.placeholderTaglines.length)]">
                     <button @click="POST_DATA.tagline = ''; tagline = false" :disabled="disableEdits">
                         <img src="@/images/trash.svg" alt=""
