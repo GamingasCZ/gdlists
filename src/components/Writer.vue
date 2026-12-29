@@ -1561,7 +1561,7 @@ provide("previewPallete", previewPallete)
             />
 
             <!-- Footer buttons (upload, settings...) -->
-            <div v-show="!zenMode" class="flex gap-3 justify-center items-center mt-8 text-xl">
+            <div v-show="!zenMode" class="flex gap-3 justify-center items-center mt-2 text-xl">
 
                 <button @click="openDialogs.settings = true" :disabled="disableEdits" class="flex gap-2 px-2 py-1 rounded-md text-lof-400 hover:underline">
                     <span>{{ $t('other.settings') }}</span>
