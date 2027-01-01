@@ -912,6 +912,11 @@ const uploadPasteImage = (e: ClipboardEvent | DragEvent, extra?: any) => {
         return
 
     let active = document.activeElement
+    // allow pasting into container settings inputs
+    if (active.closest(".containerSettings"))
+        return
+
+    // allow pasting only in review writer
     if (active !== document.body && active?.closest("#reviewText") == null)
         return
 
