@@ -142,7 +142,7 @@ const containerFileAction = (e: HoverFileAction, files: DragEvent) => {
 
 <template>
     <ContainerHelp
-        @vue:mounted="!mountedOnce && ($event.component?.exposed?.doFocus() || (mountedOnce = true))"
+        @vue:mounted="conHelp?.hoverAction(); (!mountedOnce && ($event.component?.exposed?.doFocus() || (mountedOnce = true)))"
         ref="conHelp"
         @file-action="containerFileAction"
         @click.stop="dialogs.imagePicker = [WriterGallery.ImageContainer, index]"
